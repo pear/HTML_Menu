@@ -444,16 +444,14 @@ class HTML_Menu
 
                     // WARNING: if there's no previous take the first menu entry - you might not like this rule!
                     if (0 == count($last_node)) {
-                        reset($this->_menu);
-                        list($node_id, $last_node) = each($this->_menu);
+                        $last_node = reset($this->_menu);
                         $last_node['url'] = $this->_prefixUrl($last_node['url']);
                     }
                     $this->_renderer->renderEntry($last_node, $level, HTML_MENU_ENTRY_PREVIOUS);
 
                     // WARNING: if there's no up take the first menu entry - you might not like this rule!
                     if (0 == count($up_node)) {
-                        reset($this->_menu);
-                        list($node_id, $up_node) = each($this->_menu);
+                        $up_node = reset($this->_menu);
                         $up_node['url'] = $this->_prefixUrl($up_node['url']);
                     }
                     $this->_renderer->renderEntry($up_node, $level, HTML_MENU_ENTRY_UPPER);
